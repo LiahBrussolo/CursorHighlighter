@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppxManifest.xml — Cursor Highlighter MSIX Package Manifest
+  ─────────────────────────────────────────────────────────────
+  BEFORE SUBMITTING TO PARTNER CENTER:
+    1. Replace PUBLISHER_CN  with the CN value shown in Partner Center
+       (Dashboard → App management → Product identity → Publisher)
+    2. Replace PUBLISHER_DISPLAY_NAME with your display name
+    3. Replace PACKAGE_NAME with the Package/Identity/Name from Partner Center
+       (e.g. "12345MyName.CursorHighlighter")
+    4. Bump Version when releasing an update (format: A.B.C.0, last digit must be 0)
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <!-- ── Identity ── -->
+  <Identity
+    Name="PACKAGE_NAME"
+    Publisher="CN=PUBLISHER_CN"
+    Version="1.0.0.0"
+    ProcessorArchitecture="x64" />
+
+  <!-- ── Store listing metadata ── -->
+  <Properties>
+    <DisplayName>Cursor Highlighter</DisplayName>
+    <PublisherDisplayName>PUBLISHER_DISPLAY_NAME</PublisherDisplayName>
+    <Description>A transparent cursor highlighter for presentations and screen sharing.</Description>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <!-- ── Minimum Windows 10 1809 (required for Desktop Bridge full-trust) ── -->
+  <Dependencies>
+    <TargetDeviceFamily
+      Name="Windows.Desktop"
+      MinVersion="10.0.17763.0"
+      MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <!-- ── App entry point ── -->
+  <Applications>
+    <Application
+      Id="App"
+      Executable="CursorHighlighter\CursorHighlighter.exe"
+      EntryPoint="Windows.FullTrustApplication">
+
+      <uap:VisualElements
+        DisplayName="Cursor Highlighter"
+        Description="A transparent cursor highlighter for presentations and screen sharing."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+
+        <uap:DefaultTile
+          Wide310x150Logo="Assets\Wide310x150Logo.png"
+          Square310x310Logo="Assets\Square310x310Logo.png"
+          ShortName="Cursor HL" />
+
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <!-- ── Full-trust (Desktop Bridge) capability ── -->
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+</Package>
